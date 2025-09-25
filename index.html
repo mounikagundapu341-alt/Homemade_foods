@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AS Homemade Foods</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      text-align: center;
+    }
+
+    .banner {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5); /* Overlay for text visibility */
+      min-height: 100vh;
+    }
+
+    .banner h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #ffcc00;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    .banner h2 {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      color: #ffffff;
+      font-style: italic;
+    }
+
+    .menu {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .menu h3 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #ffcc00;
+    }
+
+    .menu ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu ul li {
+      font-size: 1.4rem;
+      margin: 10px 0;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .menu ul li:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #ffeb3b;
+      font-weight: bold;
+    }
+
+    .contact {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      background: red;
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #000;
+      background: #ffeb3b;
+      padding: 10px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    /* Popup Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #000;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .modal-content p {
+     font-size: 1.8rem; 
+     font-weight: bold;
+     color: #000;
+    }
+    .modal-content img {
+      max-width: 400px;
+      height: 400px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .close {
+      color: red;
+      font-size: 24px;
+      font-weight: bold;
+      float: right;
+      cursor: pointer;
+    }
+
+    /* Coming Soon Blink */
+    .coming-soon {
+      color: red;
+      font-size: 1.3rem;
+      font-weight: bold;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    /* 📱 Mobile Responsive Design */
+    @media (max-width: 600px) {
+      .banner h1 {
+        font-size: 1.5rem;
+      }
+
+      .banner h2 {
+        font-size: 1.1rem;
+      }
+
+      .menu {
+        width: 90%;
+        padding: 15px;
+      }
+
+      .menu h3 {
+        font-size: 1.3rem;
+      }
+
+      .menu ul li {
+        font-size: 1.3rem;
+        padding: 8px;
+      }
+
+      .note {
+        font-size: 1rem;
+      }
+
+      .contact {
+        font-size: 1rem;
+        padding: 10px 15px;
+        display: block;
+        width: 90%;
+        margin: 20px auto 0;
+        text-align: center;
+      }
+
+      .footer {
+        font-size: 0.9rem;
+        padding: 8px;
+        width: 90%;
+        margin: 15px auto 0;
+        display: block;
+      }
+
+      /* Modal Responsive */
+      .modal-content {
+        width: 90%;
+        margin: 20% auto;
+        padding: 15px;
+      }
+      .modal-content p {
+     font-size: 1.8rem; 
+     font-weight: bold;
+     color: #000;
+    }
+      .modal-content img {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <h1>🍴 AS HOMEMADE FOODS 🍴</h1>
+    <h2>✨ Homemade Taste, Healthy & Fresh ✨</h2>
+
+    <div class="menu">
+      <h3>📋 మెనూ (Menu)</h3>
+      <ul>
+
+        <!-- Available Items -->
+        <li onclick="showItem('🍗 చికెన్ ఊరగాయలు','chickenpickle.jpg','₹999/- per kg')">🍗 చికెన్ ఊరగాయలు</li>
+        <li onclick="showItem('🍗 గోంగూర చికెన్ కర్రీ','gongura.jpg','₹350/- per kg')">🍗 గోంగూర చికెన్ ఊరగాయలు</li>
+        <li onclick="showItem('🍮 దుమ్కే సేమియా','semiyan.jpg','₹200/- per box')">🍮 దుమ్కే సేమియా</li>
+        <li onclick="showItem('🌿 కరివేపాకు పొడి','karivepaku.jpg','₹150/- per pack')">🌿 కరివేపాకు పొడి</li>
+        <li onclick="showItem('🌿 కాకరకాయ పొడి','kakarakaya.jpg','₹180/- per pack')">🌿 కాకరకాయ పొడి</li>
+        <li onclick="showItem('🌶 మసాలాలు','masala.jpg','₹100/- onwards')">🌶 మసాలాలు</li>
+        <li onclick="showItem('🥭 మామిడికాయ ఊరగాయ','mango_pickle.jpg','₹249/- per kg')">🥭 మామిడికాయ ఊరగాయ</li>
+        <li onclick="showItem('🥭 మామిడి తురుము ఊరగాయ','mango_thurumu.jpg','₹280/- per kg')">🥭 మామిడి తురుము ఊరగాయ</li>
+        <li onclick="showItem('🍅 టమాటా ఊరగాయ','tomato_pickle.jpg','₹399/- per kg')">🍅 టమాటా ఊరగాయ</li>
+        <li onclick="showItem('🥨 వెన్నపూస మురుకులు','mu.jpg','₹249/- per kg')">🥨 వెన్నపూస మురుకులు</li>
+
+         <!-- Coming Soon Items -->
+        <li onclick="showComingSoon('🍗 చికెన్ బిర్యానీ','biriyani.jpg')">🍗 చికెన్ బిర్యానీ</li>
+        <li onclick="showComingSoon('🐟 చేపల కూర')">🐟 చేపల కూర</li>
+      </ul>
+
+      <p class="note">👉 ఆర్డర్లు పై బిరియాని చేసి ఇవ్వబడును.</p>
+    </div>
+
+    <div class="contact">
+      📞 For Orders: 9951915321 <br>
+      📍 Opp. Shadi Manzil, Kota.
+    </div>
+
+    <div class="footer">
+      ✨ AS Homemade Foods – Healthy & Fresh ✨
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div id="itemModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="itemName"></h2>
+      <img id="itemImage" src="" alt="Food Item">
+      <p id="itemPrice"></p>
+    </div>
+  </div>
+
+  <script>
+
+    function showComingSoon(name) {
+      document.getElementById("itemName").innerText = name;
+      document.getElementById("itemImage").style.display = "none"; // Hide image
+      document.getElementById("itemPrice").innerText = "🚧 Coming Soon 🚧";
+      document.getElementById("itemPrice").classList.add("coming-soon");
+      document.getElementById("itemModal").style.display = "block";
+    }
+      function showItem(name, img, price) {
+      document.getElementById("itemName").innerText = name;
+      document.getElementById("itemImage").src = img;
+      document.getElementById("itemImage").style.display = "block";
+      document.getElementById("itemPrice").innerText = price;
+      document.getElementById("itemPrice").classList.remove("coming-soon");
+      document.getElementById("itemModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("itemModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == document.getElementById("itemModal")) {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
